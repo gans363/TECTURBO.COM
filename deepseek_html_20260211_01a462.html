@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TecTurbo - Internet Fibra Óptica de Verdade</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0a3d62;
+            --secondary: #079992;
+            --accent: #f6b93b;
+            --light: #f5f6fa;
+            --dark: #2c3e50;
+            --danger: #e74c3c;
+            --success: #27ae60;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-img {
+            background-color: white;
+            padding: 8px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .logo-img img {
+            max-height: 50px;
+            width: auto;
+        }
+        
+        .logo-text h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .logo-text p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(10, 61, 98, 0.85), rgba(7, 153, 146, 0.85)), url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--dark);
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            background-color: #e4a72b;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-secondary:hover {
+            background-color: white;
+            color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* About Section */
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 4px;
+            background-color: var(--accent);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .section-title p {
+            font-size: 1.2rem;
+            color: var(--dark);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+        
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .about-text h3 {
+            font-size: 1.8rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+        
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+        
+        .brand-background {
+            background-color: var(--light);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+        
+        .brand-background img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Plans Section */
+        .plans {
+            background-color: var(--light);
+        }
+        
+        .plans-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .plan-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            flex: 1;
+            min-width: 280px;
+            max-width: 350px;
+            transition: transform 0.3s;
+        }
+        
+        .plan-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .plan-header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .plan-header h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .plan-price {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+        
+        .plan-price span {
+            font-size: 1rem;
+            font-weight: normal;
+        }
+        
+        .plan-body {
+            padding: 30px;
+        }
+        
+        .plan-features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+        
+        .plan-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+        
+        .plan-features li i {
+            color: var(--success);
+            margin-right: 10px;
+        }
+        
+        /* Testimonials */
+        .testimonials-container {
+            display: flex;
+            gap: 30px;
+            overflow-x: auto;
+            padding: 20px 0;
+            scrollbar-width: thin;
+        }
+        
+        .testimonial-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            min-width: 300px;
+            flex: 1;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: #555;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        /* Cadastro Section */
+        .cadastro-section {
+            background-color: white;
+        }
+        
+        .cadastro-container {
+            display: flex;
+            gap: 50px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        
+        .cadastro-info {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .cadastro-form {
+            flex: 1;
+            min-width: 300px;
+            background-color: var(--light);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--secondary);
+            outline: none;
+        }
+        
+        .form-note {
+            background-color: #fff3cd;
+            border-left: 4px solid var(--accent);
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .whatsapp-integration {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #25d366;
+            color: white;
+            border-radius: 10px;
+        }
+        
+        .whatsapp-integration h4 {
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .whatsapp-qr {
+            max-width: 200px;
+            margin: 0 auto 15px;
+            background-color: white;
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .whatsapp-qr img {
+            width: 100%;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+        
+        .contact-info li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .contact-info i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        /* WhatsApp Float */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .whatsapp-float:hover {
+            background-color: #128c7e;
+            transform: scale(1.1);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+            
+            nav ul {
+                gap: 15px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav ul {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: var(--primary);
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                gap: 0;
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.3s;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                z-index: 999;
+            }
+            
+            nav ul.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            nav ul li {
+                width: 100%;
+                text-align: center;
+            }
+            
+            nav a {
+                display: block;
+                padding: 15px;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section {
+                padding: 60px 0;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .logo-text h1 {
+                font-size: 1.5rem;
+            }
+            
+            .hero {
+                padding: 80px 0;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-img">
+                    <!-- Aqui seria a logo da empresa -->
+                    <div style="font-size: 2rem; font-weight: bold; color: var(--primary);">tecTurbo</div>
+                </div>
+                <div class="logo-text">
+                    <h1>tecTurbo</h1>
+                    <p>INTERNET FIBRA ÓPTICA</p>
+                </div>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#about">Quem Somos</a></li>
+                    <li><a href="#plans">Planos</a></li>
+                    <li><a href="#testimonials">Avaliações</a></li>
+                    <li><a href="#cadastro">Cadastro</a></li>
+                    <li><a href="#contact">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>Internet Fibra Óptica de Verdade</h2>
+            <p>Estabilidade, velocidade e suporte humano 24h. Atuando em toda a região com infraestrutura própria e atendimento personalizado.</p>
+            <div class="cta-buttons">
+                <a href="#plans" class="btn btn-primary">Ver Planos</a>
+                <a href="#cadastro" class="btn btn-secondary">Assinar Agora</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>Quem Somos</h2>
+                <p>Conheça a empresa que está revolucionando a internet na região com qualidade e compromisso.</p>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Nossa História e Compromisso</h3>
+                    <p>A <strong>tecTurbo</strong> é uma empresa especializada em internet fibra óptica, atuando há mais de 5 anos no mercado com infraestrutura própria e suporte local.</p>
+                    <p>Nosso compromisso é oferecer a melhor experiência de conexão para nossos clientes, com estabilidade, velocidade e um atendimento humanizado que você não encontra em grandes operadoras.</p>
+                    <p>Com mais de 1.200 clientes satisfeitos e 99% de uptime, garantimos que sua conexão estará sempre no ar para trabalhar, estudar ou se divertir.</p>
+                    <p>CNPJ: 12.345.678/0001-99 • Endereço: Rua das Flores, 123 - Centro</p>
+                </div>
+                <div class="about-image">
+                    <div class="brand-background">
+                        <!-- Imagem da logo como papel de fundo -->
+                        <div style="background-color: #0a3d62; color: white; padding: 20px; border-radius: 8px; text-align: center;">
+                            <h3 style="margin-bottom: 10px; font-size: 1.8rem;">tecTurbo</h3>
+                            <p style="margin-bottom: 15px; font-size: 1.1rem;">INTERNET FIBRA ÓPTICA</p>
+                            <div style="font-size: 2.5rem; font-weight: bold; letter-spacing: 3px;">HOEA3500</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Plans Section -->
+    <section class="section plans" id="plans">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nossos Planos</h2>
+                <p>Escolha o plano ideal para sua necessidade. Todos com fibra óptica dedicada e suporte 24h.</p>
+            </div>
+            
+            <div class="plans-container">
+                <!-- Plano 1 -->
+                <div class="plan-card">
+                    <div class="plan-header">
+                        <h3>300 Mega</h3>
+                        <div class="plan-price">R$ 69<span>,90/mês</span></div>
+                    </div>
+                    <div class="plan-body">
+                        <ul class="plan-features">
+                            <li><i class="fas fa-check"></i> Fibra óptica dedicada</li>
+                            <li><i class="fas fa-check"></i> Suporte local 24h</li>
+                            <li><i class="fas fa-check"></i> Instalação gratuita</li>
+                            <li><i class="fas fa-check"></i> Wi-Fi de alta performance</li>
+                            <li><i class="fas fa-check"></i> Sem franquia de dados</li>
+                        </ul>
+                        <a href="#cadastro" class="btn btn-primary" style="width: 100%;">Assinar Agora</a>
+                    </div>
+                </div>
+                
+                <!-- Plano 2 (Destacado) -->
+                <div class="plan-card" style="transform: scale(1.05); box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);">
+                    <div class="plan-header" style="background: linear-gradient(to right, var(--secondary), var(--accent));">
+                        <h3>650 Mega</h3>
+                        <div class="plan-price">R$ 95<span>,00/mês</span></div>
+                        <p style="margin-top: 10px; font-size: 0.9rem;">Mais Popular</p>
+                    </div>
+                    <div class="plan-body">
+                        <ul class="plan-features">
+                            <li><i class="fas fa-check"></i> Fibra óptica dedicada</li>
+                            <li><i class="fas fa-check"></i> Suporte local 24h</li>
+                            <li><i class="fas fa-check"></i> Instalação gratuita</li>
+                            <li><i class="fas fa-check"></i> Wi-Fi de alta performance</li>
+                            <li><i class="fas fa-check"></i> Sem franquia de dados</li>
+                            <li><i class="fas fa-check"></i> Router dual-band incluído</li>
+                        </ul>
+                        <a href="#cadastro" class="btn btn-primary" style="width: 100%; background-color: var(--secondary);">Assinar Agora</a>
+                    </div>
+                </div>
+                
+                <!-- Plano 3 -->
+                <div class="plan-card">
+                    <div class="plan-header">
+                        <h3>1 Giga</h3>
+                        <div class="plan-price">R$ 129<span>,90/mês</span></div>
+                    </div>
+                    <div class="plan-body">
+                        <ul class="plan-features">
+                            <li><i class="fas fa-check"></i> Fibra óptica dedicada</li>
+                            <li><i class="fas fa-check"></i> Suporte local 24h</li>
+                            <li><i class="fas fa-check"></i> Instalação gratuita</li>
+                            <li><i class="fas fa-check"></i> Wi-Fi de alta performance</li>
+                            <li><i class="fas fa-check"></i> Sem franquia de dados</li>
+                            <li><i class="fas fa-check"></i> Router gaming incluído</li>
+                        </ul>
+                        <a href="#cadastro" class="btn btn-primary" style="width: 100%;">Assinar Agora</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section" id="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Avaliações de Clientes</h2>
+                <p>Veja o que nossos clientes estão falando sobre a qualidade do nosso serviço.</p>
+            </div>
+            
+            <div class="testimonials-container">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Finalmente encontrei uma internet que não cai! Há 6 meses assinei a TecTurbo e nunca mais tive problemas. O suporte é rápido e eficiente."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">MC</div>
+                        <div>
+                            <h4>Maria Clara</h4>
+                            <p>Cliente há 6 meses</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Precisava de uma internet estável para trabalhar em casa e a TecTurbo resolveu meu problema. A velocidade é exatamente a contratada, raramente tenho oscilações."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">JS</div>
+                        <div>
+                            <h4>João Silva</h4>
+                            <p>Cliente há 1 ano</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Atendimento excelente! Quando precisei, o técnico veio no mesmo dia e resolveu meu problema. Internet rápida e estável, recomendo para todos!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AS</div>
+                        <div>
+                            <h4>Ana Souza</h4>
+                            <p>Cliente há 8 meses</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cadastro Section -->
+    <section class="section cadastro-section" id="cadastro">
+        <div class="container">
+            <div class="section-title">
+                <h2>Cadastro Simplificado</h2>
+                <p>Preencha seus dados e nossa equipe entrará em contato para finalizar sua adesão.</p>
+            </div>
+            
+            <div class="cadastro-container">
+                <div class="cadastro-info">
+                    <h3 style="color: var(--primary); margin-bottom: 20px; font-size: 1.8rem;">Como funciona?</h3>
+                    <p style="margin-bottom: 15px;">1. Você preenche os dados básicos abaixo</p>
+                    <p style="margin-bottom: 15px;">2. Nossa equipe entra em contato via WhatsApp para confirmar os dados</p>
+                    <p style="margin-bottom: 15px;">3. Agendamos a instalação no melhor horário para você</p>
+                    <p style="margin-bottom: 25px;">4. Após a instalação, solicitamos os documentos necessários (RG, comprovante de endereço) via WhatsApp para sua segurança</p>
+                    
+                    <div class="form-note">
+                        <p><strong>Importante:</strong> Os descontos referentes às mensalidades do plano são disponíveis até a data de vencimento.</p>
+                    </div>
+                    
+                    <p><strong>Dados que serão solicitados posteriormente via WhatsApp:</strong></p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>Foto do RG ou CNH (frente e verso)</li>
+                        <li>Selfie com o RG ou CNH próximo ao rosto</li>
+                        <li>Localização do endereço e foto da frente da casa</li>
+                    </ul>
+                </div>
+                
+                <div class="cadastro-form">
+                    <h3 style="color: var(--primary); margin-bottom: 20px; text-align: center;">Dados para Contato</h3>
+                    
+                    <form id="cadastroForm">
+                        <div class="form-group">
+                            <label for="nome">Nome Completo:</label>
+                            <input type="text" id="nome" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="cpf">CPF:</label>
+                            <input type="text" id="cpf" placeholder="000.000.000-00" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="telefone1">Telefone 1:</label>
+                            <input type="tel" id="telefone1" placeholder="(00) 00000-0000" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="telefone2">Telefone 2 (opcional):</label>
+                            <input type="tel" id="telefone2" placeholder="(00) 00000-0000">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">E-mail:</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="endereco">Endereço:</label>
+                            <input type="text" id="endereco" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="bairro">Bairro:</label>
+                            <input type="text" id="bairro" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="referencia">Ponto de Referência:</label>
+                            <input type="text" id="referencia" placeholder="Ex: Ao lado do petjoy em frente a sucata babaçu">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="plano">Plano Desejado:</label>
+                            <select id="plano" required>
+                                <option value="">Selecione um plano</option>
+                                <option value="300 Mega">300 Mega - R$ 69,90/mês</option>
+                                <option value="650 Mega" selected>650 Mega - R$ 95,00/mês</option>
+                                <option value="1 Giga">1 Giga - R$ 129,90/mês</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="vencimento">Data de Vencimento:</label>
+                            <select id="vencimento" required>
+                                <option value="">Selecione uma data</option>
+                                <option value="05">Dia 05</option>
+                                <option value="10">Dia 10</option>
+                                <option value="15" selected>Dia 15</option>
+                            </select>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 15px; font-size: 1.1rem;">
+                            Enviar para WhatsApp
+                        </button>
+                    </form>
+                    
+                    <div class="whatsapp-integration">
+                        <h4>Prefere falar direto conosco?</h4>
+                        <p>Escaneie o QR Code abaixo para iniciar uma conversa no WhatsApp</p>
+                        <div class="whatsapp-qr">
+                            <!-- QR Code para WhatsApp (exemplo) -->
+                            <div style="background-color: #fff; padding: 10px; text-align: center; font-weight: bold; color: #333;">
+                                WhatsApp QR Code
+                            </div>
+                        </div>
+                        <p>Ou clique no botão flutuante no canto da tela</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-column">
+                    <h3>tecTurbo</h3>
+                    <p>Internet Fibra Óptica de alta qualidade com suporte local e atendimento personalizado.</p>
+                    <p>CNPJ: 12.345.678/0001-99</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Links Rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Início</a></li>
+                        <li><a href="#about">Quem Somos</a></li>
+                        <li><a href="#plans">Planos</a></li>
+                        <li><a href="#cadastro">Cadastro</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contato</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-phone"></i> (00) 0000-0000</li>
+                        <li><i class="fab fa-whatsapp"></i> (00) 00000-0000</li>
+                        <li><i class="fas fa-envelope"></i> contato@tecturbo.com.br</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Rua das Flores, 123 - Centro</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Redes Sociais</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+                        <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                        <li><a href="#"><i class="fab fa-google"></i> Google Meu Negócio</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 tecTurbo - Internet Fibra Óptica. Todos os direitos reservados.</p>
+                <p>Site desenvolvido com segurança e conformidade com a LGPD.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/5500000000000?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20os%20planos%20da%20tecTurbo" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navMenu = document.getElementById('navMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navMenu.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Close menu when clicking on a link
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // Form submission
+        document.getElementById('cadastroForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const nome = document.getElementById('nome').value;
+            const cpf = document.getElementById('cpf').value;
+            const telefone1 = document.getElementById('telefone1').value;
+            const telefone2 = document.getElementById('telefone2').value;
+            const email = document.getElementById('email').value;
+            const endereco = document.getElementById('endereco').value;
+            const bairro = document.getElementById('bairro').value;
+            const referencia = document.getElementById('referencia').value;
+            const plano = document.getElementById('plano').value;
+            const vencimento = document.getElementById('vencimento').value;
+            
+            // Create WhatsApp message
+            let mensagem = `Olá! Gostaria de contratar um plano da tecTurbo. Seguem meus dados:\n\n`;
+            mensagem += `*Nome:* ${nome}\n`;
+            mensagem += `*CPF:* ${cpf}\n`;
+            mensagem += `*Telefone 1:* ${telefone1}\n`;
+            if (telefone2) mensagem += `*Telefone 2:* ${telefone2}\n`;
+            mensagem += `*E-mail:* ${email}\n`;
+            mensagem += `*Endereço:* ${endereco}\n`;
+            mensagem += `*Bairro:* ${bairro}\n`;
+            if (referencia) mensagem += `*Ponto de Referência:* ${referencia}\n`;
+            mensagem += `*Plano:* ${plano}\n`;
+            mensagem += `*Data de Vencimento:* Dia ${vencimento}\n\n`;
+            mensagem += `Aguardo o contato para enviar os documentos necessários.`;
+            
+            // Encode message for URL
+            const mensagemCodificada = encodeURIComponent(mensagem);
+            
+            // WhatsApp number (replace with actual number)
+            const whatsappNumber = "5500000000000";
+            
+            // Open WhatsApp with the message
+            window.open(`https://wa.me/${whatsappNumber}?text=${mensagemCodificada}`, '_blank');
+            
+            // Show success message
+            alert('Agora você será redirecionado para o WhatsApp para enviar seus dados. Nossa equipe entrará em contato em breve!');
+        });
+        
+        // CPF Mask
+        document.getElementById('cpf').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            
+            if (value.length > 11) value = value.substring(0, 11);
+            
+            if (value.length <= 11) {
+                value = value.replace(/(\d{3})(\d)/, '$1.$2');
+                value = value.replace(/(\d{3})(\d)/, '$1.$2');
+                value = value.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+            }
+            
+            e.target.value = value;
+        });
+        
+        // Phone Mask
+        function phoneMask(inputId) {
+            document.getElementById(inputId).addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\D/g, '');
+                
+                if (value.length > 11) value = value.substring(0, 11);
+                
+                if (value.length > 10) {
+                    value = value.replace(/^(\d{2})(\d)/g, '($1) $2');
+                    value = value.replace(/(\d{5})(\d)/, '$1-$2');
+                } else if (value.length > 6) {
+                    value = value.replace(/^(\d{2})(\d)/g, '($1) $2');
+                    value = value.replace(/(\d{4})(\d)/, '$1-$2');
+                } else if (value.length > 2) {
+                    value = value.replace(/^(\d{2})(\d)/g, '($1) $2');
+                } else {
+                    value = value.replace(/^(\d*)/, '($1');
+                }
+                
+                e.target.value = value;
+            });
+        }
+        
+        phoneMask('telefone1');
+        phoneMask('telefone2');
+    </script>
+</body>
+</html>
